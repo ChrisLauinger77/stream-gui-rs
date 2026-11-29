@@ -80,30 +80,23 @@ impl Server {
                         )
                         .unwrap();
                     let watcher_registration = connection
-                        .register_object(
-                            "/StatusNotifierWatcher",
-                            &info.lookup_interface(watcher).unwrap(),
-                            |_, _, _, _, _, _, invocation| {
-                                invocation.return_value(Some(&().to_variant()))
-                            },
-                            move |_, _, _, _, property| match property {
-                                "IsStatusNotifierHostRegistered" => {
-                                    registered.load(Ordering::SeqCst).to_variant()
-                                }
-                                "RegisteredStatusNotifierItems" => {
-                                    Vec::<String>::new().to_variant()
-                                }
-                                "ProtocolVersion" => 0_i32.to_variant(),
-                                _ => panic!("unexpected indicator property"),
-                            },
-                            |_, _, _, _, _, _| false,
-                        )
+                        .register_object("/StatusNotifierWatcher", &info.lookup_interface(watcher).unwrap())
+                        .method_call(|_, _, _, _, _, _, invocation| {
+                            invocation.return_value(Some(&().to_variant()))
+                        })
+                        .property(move |_, _, _, _, property| match property {
+                            "IsStatusNotifierHostRegistered" => {
+                                registered.load(Ordering::SeqCst).to_variant()
+                            }
+                            "RegisteredStatusNotifierItems" => Vec::<String>::new().to_variant(),
+                            "ProtocolVersion" => 0_i32.to_variant(),
+                            _ => panic!("unexpected indicator property"),
+                        })
+                        .build()
                         .unwrap();
                     let registration = connection
-                        .register_object(
-                            PATH,
-                            &info.lookup_interface(INTERFACE).unwrap(),
-                            move |_, _, _, _, method, params, invocation| match method {
+                        .register_object(PATH, &info.lookup_interface(INTERFACE).unwrap())
+                        .method_call(move |_, _, _, _, method, params, invocation| match method {
                                 "GetCapabilities" => invocation.return_value(Some(
                                     &(vec!["actions", "body-markup"],).to_variant(),
                                 )),
@@ -137,10 +130,8 @@ impl Server {
                                     invocation.return_value(Some(&().to_variant()));
                                 }
                                 _ => panic!("unexpected notification method"),
-                            },
-                            |_, _, _, _, _| ().to_variant(),
-                            |_, _, _, _, _, _| false,
-                        )
+                        })
+                        .build()
                         .unwrap();
                     sender.send(connection.clone()).unwrap();
                     while !stopping.load(Ordering::SeqCst) {
