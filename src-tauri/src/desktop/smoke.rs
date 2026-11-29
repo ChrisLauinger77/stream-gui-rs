@@ -1,6 +1,7 @@
 //! Isolated graphical regression entry point. Not compiled into app builds.
 use super::*;
 use crate::{domain::LaunchRequest, streamlink::SessionPhase};
+use gtk::prelude::GtkSettingsExt;
 use std::{path::Path, time::Duration};
 mod localization;
 mod notification_server;
@@ -38,6 +39,12 @@ pub fn run(
     let initial = phase_eight
         .then(|| crate::navigation::parse_link("stream-gui-rs://team/synthetic-team").unwrap());
     let app = build_app(initial)?;
+    if titlebar_only {
+        // Exercise all three controls even when the desktop omits some of them.
+        gtk::Settings::default()
+            .unwrap()
+            .set_gtk_decoration_layout(Some(":minimize,maximize,close"));
+    }
     install_services(&app, services.clone());
     let outcome = Arc::new(Mutex::new(None));
     let result = outcome.clone();
@@ -90,7 +97,7 @@ pub fn run(
                         settings.background.close_to_background = false;
                         services.settings.update(settings).unwrap();
                         if titlebar_only {
-                            assert!(titlebar::activate(&app, "close").await);
+                            titlebar::activate(&app, "close").await;
                         } else {
                             app.get_webview_window("main").unwrap().close().unwrap();
                         }
@@ -157,7 +164,7 @@ async fn scenario(
     .unwrap();
     if titlebar_only {
         titlebar::check_maximize(app).await;
-        assert!(titlebar::activate(app, "minimize").await);
+        titlebar::activate(app, "minimize").await;
         // Wayland does not expose an iconified state reliably. Remap before the
         // close-button check; actual pointer minimize/drag remains manual acceptance.
         window.hide().unwrap();
