@@ -431,9 +431,7 @@ pub(super) fn install(app: &tauri::AppHandle) -> tauri::Result<bool> {
         });
     // macOS tints a template image for the menu bar appearance itself.
     #[cfg(target_os = "macos")]
-    let builder = builder
-        .icon(glyph_image(BLACK, None))
-        .icon_as_template(true);
+    let builder = builder.icon_templated(glyph_image(BLACK, None));
     #[cfg(target_os = "windows")]
     let mut light = light_taskbar();
     #[cfg(target_os = "windows")]

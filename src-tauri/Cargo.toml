@@ -7,7 +7,7 @@ license = "GPL-3.0-only"
 repository = "https://github.com/ChrisLauinger77/stream-gui-rs"
 homepage = "https://github.com/ChrisLauinger77/stream-gui-rs"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.92"
 default-run = "stream-gui-rs"
 
 [lib]
@@ -38,10 +38,10 @@ path = "tests/support/fake_streamlink.rs"
 required-features = ["test-support"]
 
 [build-dependencies]
-tauri-build = { version = "2", features = [], optional = true }
+tauri-build = { version = "2.8.0", features = [], optional = true }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon"], optional = true }
+tauri = { version = "2.13.0", features = ["tray-icon"], optional = true }
 webbrowser = { version = "1", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -72,9 +72,9 @@ objc2-user-notifications = { version = "0.3", default-features = false, features
 apple-native-keyring-store = { version = "1.0.2", default-features = false, features = ["keychain"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-gio = { version = "0.18", optional = true }
+gio = { version = "0.22", optional = true }
 # Already provided by Tauri; configure its existing native Wayland title bar.
-gtk = { version = "0.18", optional = true }
+gtk = { version = "0.19", optional = true }
 dbus-secret-service-keyring-store = { version = "1.0.1", features = ["crypto-rust"] }
 
 [target.'cfg(unix)'.dependencies]
