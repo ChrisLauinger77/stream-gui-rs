@@ -33,10 +33,10 @@ if [[ $(uname -m) != x86_64 ]]; then
 fi
 
 # Use the plugin staged by the bundler for this input, not a shared cache entry.
-bundle_dir=$(CDPATH= cd -- "$(dirname -- "$input")" && pwd -P)
-plugin="$bundle_dir/tools/linuxdeploy-plugin-appimage.AppImage"
+input=$(realpath -- "$input")
+plugin="${input%/*}/tools/linuxdeploy-plugin-appimage.AppImage"
 if [[ ! -f $plugin || ! -x $plugin ]]; then
-  echo "Tauri did not stage the AppImage packaging plugin next to the input bundle." >&2
+  echo "Tauri did not stage an executable AppImage packaging plugin next to the input bundle." >&2
   exit 1
 fi
 
