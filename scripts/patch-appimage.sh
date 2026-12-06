@@ -32,6 +32,14 @@ if [[ $(uname -m) != x86_64 ]]; then
   exit 1
 fi
 
+# Use the plugin staged by the bundler for this input, not a shared cache entry.
+bundle_dir=$(CDPATH= cd -- "$(dirname -- "$input")" && pwd -P)
+plugin="$bundle_dir/tools/linuxdeploy-plugin-appimage.AppImage"
+if [[ ! -f $plugin || ! -x $plugin ]]; then
+  echo "Tauri did not stage the AppImage packaging plugin next to the input bundle." >&2
+  exit 1
+fi
+
 work_dir=$(mktemp -d)
 trap 'rm -rf "$work_dir"' EXIT
 
@@ -128,13 +136,6 @@ if [[ ! $runtime_offset =~ ^[1-9][0-9]*$ ]]; then
   exit 1
 fi
 head -c "$runtime_offset" "$source_appimage" >"$work_dir/runtime-x86_64"
-
-cache_root=${XDG_CACHE_HOME:-"$HOME/.cache"}
-plugin=$(find "$cache_root/tauri" -maxdepth 1 -type f -name 'linuxdeploy-plugin-appimage.AppImage' -print -quit)
-if [[ -z $plugin ]]; then
-  echo "Tauri's cached AppImage packaging plugin was not found." >&2
-  exit 1
-fi
 
 tool_dir="$work_dir/appimagetool"
 mkdir "$tool_dir"

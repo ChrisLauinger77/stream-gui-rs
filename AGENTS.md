@@ -274,7 +274,7 @@ Documentation-only changes need path/command/claim review and `git diff --check`
 Full validation for application changes follows `.github/workflows/ci.yml`:
 
 ```sh
-node --test scripts/create-release-tag.tests.mjs
+node --test scripts/create-release-tag.tests.mjs scripts/patch-appimage.tests.mjs
 npm run build
 npm test
 cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
