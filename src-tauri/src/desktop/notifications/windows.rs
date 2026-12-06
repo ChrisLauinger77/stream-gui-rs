@@ -114,9 +114,7 @@ impl Worker {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             + RETENTION;
-        let expiration = DateTime {
-            UniversalTime: ((unix.as_secs() + 11_644_473_600) * 10_000_000) as i64,
-        };
+        let expiration = DateTime::from_unix_secs(unix.as_secs() as i64);
         let expiration = PropertyValue::CreateDateTime(expiration)
             .and_then(|v| v.cast::<::windows::Foundation::IReference<DateTime>>())
             .map_err(|_| delivery_error())?;
