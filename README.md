@@ -333,7 +333,7 @@ Builds embed a seven-character lowercase Git commit in About, backend diagnostic
 Run the project checks from the repository root:
 
 ```sh
-node --test scripts/create-release-tag.tests.mjs
+node --test scripts/create-release-tag.tests.mjs scripts/patch-appimage.tests.mjs
 npm run build
 npm test
 cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
