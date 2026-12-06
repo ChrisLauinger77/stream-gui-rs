@@ -2,9 +2,20 @@
 
 ## Unreleased
 
+## 1.11.2 - 2026-12-06
+
 ### Added
 
 - Embedded GitHub release update information and a companion `.zsync` file for Linux AppImage updates with tools such as AppImageUpdate.
+
+### Fixed
+
+- Kept the native title bar compact on Linux Wayland after the GTK upgrade.
+
+### Improved
+
+- Updated Tauri to 2.13, the direct Windows bindings to 0.101, and other dependencies. Building from source now requires Rust 1.92 or newer.
+- Documented installation with `deb-get` on Debian and Ubuntu.
 
 ## 1.11.1 - 2026-11-21
 
